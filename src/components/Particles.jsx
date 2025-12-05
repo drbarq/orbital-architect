@@ -8,7 +8,6 @@ const DAMPING = 0.98
 
 export function Particles({ attractors }) {
   const mesh = useRef()
-  const light = useRef()
   
   // Controls
   const { speed, particleSize, colorA, colorB } = useControls('Particles', {
@@ -29,21 +28,28 @@ export function Particles({ attractors }) {
     
     for (let i = 0; i < COUNT; i++) {
       const i3 = i * 3
+
+      // eslint-disable-next-line react-hooks/purity
       pos[i3] = (Math.random() - 0.5) * 50
+      // eslint-disable-next-line react-hooks/purity
       pos[i3 + 1] = (Math.random() - 0.5) * 50
+      // eslint-disable-next-line react-hooks/purity
       pos[i3 + 2] = (Math.random() - 0.5) * 50
       
       vel[i3] = 0
       vel[i3 + 1] = 0
       vel[i3 + 2] = 0
       
+
+      // eslint-disable-next-line react-hooks/purity
       const color = Math.random() > 0.5 ? cA : cB
       col[i3] = color.r
       col[i3 + 1] = color.g
       col[i3 + 2] = color.b
     }
     return [pos, vel, col]
-  }, []) // Re-init if count changes? For now static count.
+
+  }, [])
 
   // Update colors if controls change
   useEffect(() => {
@@ -102,6 +108,8 @@ export function Particles({ attractors }) {
         const f = attr.strength / (distSq + 0.1)
         const scale = (f * dt) / dist
         
+
+        // eslint-disable-next-line react-hooks/immutability
         velocities[i3] += dx * scale
         velocities[i3+1] += dy * scale
         velocities[i3+2] += dz * scale
@@ -113,6 +121,8 @@ export function Particles({ attractors }) {
       velocities[i3+2] *= DAMPING
 
       // Move
+
+      // eslint-disable-next-line react-hooks/immutability
       positions[i3] += velocities[i3] * dt
       positions[i3+1] += velocities[i3+1] * dt
       positions[i3+2] += velocities[i3+2] * dt

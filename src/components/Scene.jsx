@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react'
-import { Canvas, useThree } from '@react-three/fiber'
+import React, { useState, useEffect } from 'react'
+import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Stars, PerspectiveCamera, Stats } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 import { Particles } from './Particles'
